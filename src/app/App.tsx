@@ -7,6 +7,10 @@ export const App = () => {
     <div>
       <Decks />
       <GlobalError />
+      <footer>
+        lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem
+        ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum
+      </footer>
     </div>
   )
 }
