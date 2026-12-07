@@ -1,6 +1,7 @@
 import { Dispatch } from 'redux'
 import { decksAPI, UpdateDeckParams } from './decks-api.ts'
 import { addDeckAC, deleteDeckAC, setDecksAC, updateDeckAC } from './decks-reducer.ts'
+import { isAxiosError } from 'axios'
 
 export const fetchDecksTC = () => (dispatch: Dispatch) => {
   decksAPI.fetchDecks().then((res) => {
@@ -21,7 +22,21 @@ export const deleteDeckTC = (id: string) => async (dispatch: Dispatch) => {
 }
 
 export const updateDeckTC = (params: UpdateDeckParams) => async (dispatch: Dispatch) => {
-  return decksAPI.updateDeck(params).then((res) => {
+  try {
+    const res = await decksAPI.updateDeck(params)
     dispatch(updateDeckAC(res.data))
-  })
+  } catch (error) {
+    let errorMessage: string
+
+    if (isAxiosError<ServerError>(error)) {
+      errorMessage = error.response ? error.response.data.errorMessages[0].message : error.message
+    } else {
+      errorMessage = (error as Error).message
+    }
+
+    console.log(errorMessage)
+  }
+}
+type ServerError = {
+  errorMessages: Array<{field: string, message: string}>
 }
