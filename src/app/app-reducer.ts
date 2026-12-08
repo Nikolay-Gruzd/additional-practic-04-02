@@ -31,7 +31,7 @@ export const setAppStatus = (status: RequestStatusType) => ({
   status,
 })
 
-export const setAppError = (error: string) => ({
+export const setAppError = (error: string | null) => ({
   type: 'APP/SET-ERROR' as const,
   error,
 })

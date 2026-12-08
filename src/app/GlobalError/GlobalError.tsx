@@ -1,14 +1,21 @@
 import { useEffect } from 'react'
 import { toast, ToastContainer } from 'react-toastify'
-import { useAppSelector } from '../store'
+import { useAppDispatch, useAppSelector } from '../store'
 import { selectError } from '../app-selectors'
+import { setAppError } from '../app-reducer'
 
 export const GlobalError = () => {
   const errorMessage = useAppSelector(selectError)
+  const dispatch = useAppDispatch()
 
   useEffect(() => {
     if (errorMessage) {
       toast.error(errorMessage)
+      toast.onChange(({status})=> {
+        if (status === 'added') {
+          dispatch(setAppError(null))
+        }
+      })
     }
   }, [errorMessage])
 

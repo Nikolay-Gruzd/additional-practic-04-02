@@ -2,7 +2,7 @@ import { Dispatch } from 'redux'
 import { isAxiosError } from 'axios'
 import { setAppError } from '../../app/app-reducer'
 
-export const handleError = (error: any, dispatch: Dispatch) => {
+export const handleError = (error: string | null | Error, dispatch: Dispatch) => {
   let errorMessage: string
   if (isAxiosError<ServerError>(error)) {
     errorMessage = error.response ? error.response.data.errorMessages[0].message : error.message
